@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>SmartBDTools - Free Online Calculators & Utilities</title>
+
+<meta name="description" content="Free online tools including EMI Calculator, DPS Calculator, BMI Calculator, Age Calculator, Password Generator and more.">
+
+<meta name="keywords" content="calculator, EMI calculator, DPS calculator, BMI calculator, age calculator">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f6fa;
+color:#222;
+}
+
+.dark{
+background:#121212;
+color:#fff;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.search{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.dark .card{
+background:#1f1f1f;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+background:#0d6efd;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+.ads{
+background:#ffeaa7;
+padding:15px;
+text-align:center;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 SmartBDTools</h1>
+<p>Free Online Tools For Everyone</p>
+</header>
+
+<div class="container">
+
+<button onclick="toggleMode()">🌙 Dark Mode</button>
+
+<br><br>
+
+<input
+class="search"
+id="searchBox"
+onkeyup="searchTools()"
+placeholder="Search Tools...">
+
+<div class="ads">
+Google AdSense Space
+</div>
+
+<div class="grid" id="toolContainer">
+
+<div class="card tool">
+<h3>Age Calculator</h3>
+<input type="date" id="dob">
+<button onclick="ageCalc()">Calculate</button>
+<div id="ageResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>BMI Calculator</h3>
+<input type="number" id="weight" placeholder="Weight KG">
+<input type="number" id="height" placeholder="Height CM">
+<button onclick="bmiCalc()">Calculate</button>
+<div id="bmiResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>EMI Calculator</h3>
+<input type="number" id="loan" placeholder="Loan Amount">
+<input type="number" id="rate" placeholder="Interest %">
+<input type="number" id="months" placeholder="Months">
+<button onclick="emiCalc()">Calculate</button>
+<div id="emiResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>DPS Calculator</h3>
+<input type="number" id="dps">
+<input type="number" id="year">
+<button onclick="dpsCalc()">Calculate</button>
+<div id="dpsResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>Percentage Calculator</h3>
+<input type="number" id="part">
+<input type="number" id="whole">
+<button onclick="percentCalc()">Calculate</button>
+<div id="percentResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>Password Generator</h3>
+<button onclick="generatePassword()">Generate</button>
+<div id="passwordResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>Text Counter</h3>
+<textarea id="textInput"></textarea>
+<button onclick="countText()">Count</button>
+<div id="textResult" class="result"></div>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>SmartBDTools © 2026</p>
+
+<p>
+Free calculators and utility tools
+</p>
+
+</footer>
+
+<script>
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+function searchTools(){
+
+let input=
+document.getElementById("searchBox")
+.value.toUpperCase();
+
+let tools=
+document.getElementsByClassName("tool");
+
+for(let i=0;i<tools.length;i++){
+
+let text=
+tools[i].innerText.toUpperCase();
+
+tools[i].style.display=
+text.indexOf(input)>-1 ? "" : "none";
+
+}
+}
+
+function ageCalc(){
+
+let dob =
+new Date(
+document.getElementById("dob").value
+);
+
+let today=new Date();
+
+let age=
+today.getFullYear()-dob.getFullYear();
+
+document.getElementById("ageResult")
+.innerHTML=
+"Age: "+age+" Years";
+
+}
+
+function bmiCalc(){
+
+let w=
+parseFloat(
+document.getElementById("weight").value
+);
+
+let h=
+parseFloat(
+document.getElementById("height").value
+)/100;
+
+let bmi=w/(h*h);
+
+document.getElementById("bmiResult")
+.innerHTML=
+"BMI: "+bmi.toFixed(2);
+}
+
+function emiCalc(){
+
+let p=
+Number(document.getElementById("loan").value);
+
+let r=
+Number(document.getElementById("rate").value)/12/100;
+
+let n=
+Number(document.getElementById("months").value);
+
+let emi=
+(p*r*Math.pow(1+r,n))/
+(Math.pow(1+r,n)-1);
+
+document.getElementById("emiResult")
+.innerHTML=
+"Monthly EMI: "+
+emi.toFixed(2);
+
+}
+
+function dpsCalc(){
+
+let amount=
+Number(
+document.getElementById("dps").value
+);
+
+let years=
+Number(
+document.getElementById("year").value
+);
+
+let total=
+amount*12*years;
+
+document.getElementById("dpsResult")
+.innerHTML=
+"Estimated Total: "+total;
+
+}
+
+function percentCalc(){
+
+let part=
+Number(
+document.getElementById("part").value
+);
+
+let whole=
+Number(
+document.getElementById("whole").value
+);
+
+let result=
+(part/whole)*100;
+
+document.getElementById("percentResult")
+.innerHTML=
+result.toFixed(2)+"%";
+
+}
+
+function generatePassword(){
+
+let chars=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%";
+
+let pass="";
+
+for(let i=0;i<12;i++){
+
+pass += chars.charAt(
+Math.floor(Math.random()*chars.length)
+);
+
+}
+
+document.getElementById("passwordResult")
+.innerHTML=pass;
+
+}
+
+function countText(){
+
+let text=
+document.getElementById("textInput").value;
+
+let words=
+text.trim().split(/\s+/).filter(Boolean).length;
+
+let chars=text.length;
+
+document.getElementById("textResult")
+.innerHTML=
+"Words: "+words+
+" | Characters: "+chars;
+
+}
+
+</script>
+
+</body>
+</html>
